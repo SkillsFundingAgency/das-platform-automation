@@ -27,7 +27,8 @@ Param (
     [String]$ResourceNamePattern
 )
 
-Install-Module Az.Search -Force
+Install-Module Az.Search -RequiredVersion 0.12.1 -Force
+Import-Module Az.Search -RequiredVersion 0.12.1
 
 try {
     $SubscriptionSearchSvcs = Get-AzResource -ODataQuery "substringof(Name, '$($ResourceNamePattern)') and ResourceType eq 'Microsoft.Search/searchServices'"

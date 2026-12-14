@@ -77,6 +77,7 @@ Describe "New-ServiceBusConnectionString Unit Tests" -Tags @("Unit") {
             return $ServiceBusKey
         }
 
+        function New-AzServiceBusAuthorizationRule { param($ResourceGroupName, $Namespace, $Name, $Rights) }
         Mock New-AzServiceBusAuthorizationRule -MockWith {
             return $null
         }
